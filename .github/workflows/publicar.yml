@@ -3,7 +3,7 @@ name: Publicar extensão
 on:
   push:
     branches: [main]
-    paths: ["extensao/**"]
+    paths: ["extensao/**", "legado/**"]
   workflow_dispatch:
 
 permissions:
