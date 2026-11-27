@@ -98,22 +98,23 @@
   }
 
   function atualizarPrazo() {
-    const p = $("prazo");
-    if (document.querySelector('input[name="inativo"]:checked').value === "sim") { $("bloco-problema").hidden = true; numerar(); return; }
-    if (!$data.value) { p.hidden = true; $("bloco-problema").hidden = true; numerar(); return; }
+    const p = $("prazo"), bloco = $("bloco-problema");
+    if (document.querySelector('input[name="inativo"]:checked').value === "sim") { bloco.hidden = true; numerar(); return; }
+    if (!$data.value) { p.hidden = true; bloco.hidden = true; numerar(); return; }
     const d = diasDesde($data.value);
     p.hidden = false;
     if (d < 0) {
       p.className = "prazo ruim"; p.textContent = "Data no futuro. Confira.";
-      $("bloco-problema").hidden = true;
-    } else if (d <= 60) {
-      p.className = "prazo ok";
-      p.textContent = cap(plural(d)) + ": dentro do prazo.";
-      $("bloco-problema").hidden = true; $prob.value = "";
+      bloco.hidden = true;
     } else {
-      p.className = "prazo alerta";
-      p.textContent = cap(plural(d)) + ": passou de 60 dias, o fluxo recomeça.";
-      $("bloco-problema").hidden = false;
+      bloco.hidden = false;
+      const passou = d > 60;
+      bloco.classList.toggle("reinicio", passou);
+      p.className = passou ? "prazo alerta" : "prazo ok";
+      p.textContent = cap(plural(d)) + (passou ? ": passou de 60 dias, o fluxo recomeça." : ": dentro do prazo.");
+      $("dica-problema").textContent = passou
+        ? "Passou de 60 dias: a O.S segue o problema atual."
+        : "Indica a máscara e as exceções (ex.: equipamento danificado).";
     }
     numerar();
   }
@@ -159,6 +160,7 @@
     const dias = diasDesde($data.value);
     if (dias < 0) return mostrarErro("Data no futuro. Confira.", $data);
 
+    if (!$prob.value) return mostrarErro("Escolha o problema atual.", $prob);
     const res = decidirProximaOS({ tipo: $tipo.value, mascara: $masc.value || null, dias, cancelamento: canc, problema: $prob.value || null });
     if (res.pedirProblema) return mostrarErro("Escolha o problema atual.", $prob);
     mostrarResultado(res, dias);

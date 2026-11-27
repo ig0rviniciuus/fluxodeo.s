@@ -96,7 +96,16 @@ function validarFluxo() {
     "--", BUILD], { stdio: "inherit" });
 
   // Regras, tipos e máscaras lidos pela extensão a cada abertura
-  fs.copyFileSync(path.join(ORIGEM, "fluxo.json"), path.join(SITE, "fluxo.json"));
+  // fluxo-v2.json: lido pela extensão a partir da 1.16.0
+  fs.copyFileSync(path.join(ORIGEM, "fluxo.json"), path.join(SITE, "fluxo-v2.json"));
+  // fluxo.json: cópia de transição para computadores ainda na 1.15.0 (pasta legado/; apague quando todos estiverem na 1.16.0)
+  const LEGADO = path.join(RAIZ, "legado", "fluxo-v1.json");
+  if (fs.existsSync(LEGADO)) {
+    try { JSON.parse(fs.readFileSync(LEGADO, "utf8")); } catch (e) { falhar("legado/fluxo-v1.json com erro de formatação: " + e.message); }
+    fs.copyFileSync(LEGADO, path.join(SITE, "fluxo.json"));
+  } else {
+    fs.copyFileSync(path.join(ORIGEM, "fluxo.json"), path.join(SITE, "fluxo.json"));
+  }
 
   // ID da extensão (derivado da chave pública)
   const der = crypto.createPublicKey(fs.readFileSync(CHAVE)).export({ type: "spki", format: "der" });

@@ -10,6 +10,6 @@
  *   (ex.: um webhook do n8n). Inclua o domínio em "host_permissions" no manifest.json.
  * SUGESTAO_EMAIL: e-mail que recebe as sugestões (abre o programa de e-mail do operador).
  */
-const FLUXO_URL = "https://ig0rviniciuus.github.io/fluxodeo.s/fluxo.json";
+const FLUXO_URL = "https://ig0rviniciuus.github.io/fluxodeo.s/fluxo-v2.json";
 const SUGESTAO_WEBHOOK = "";
 const SUGESTAO_EMAIL = "";

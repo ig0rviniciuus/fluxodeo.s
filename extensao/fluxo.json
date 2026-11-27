@@ -1,5 +1,5 @@
 {
-  "versao": "2026-11-12.3",
+  "versao": "2026-11-14.1",
   "TIPOS_OS": {
     "nivel1": {
       "nome": "O.S Nível I",
@@ -161,7 +161,7 @@
       "nome": "Mudança de Local"
     }
   },
-  "REGRA_GERAL": "o fluxo vale até 60 dias da última O.S. Depois disso, recomeça pelo problema atual.",
+  "REGRA_GERAL": "o fluxo vale até 60 dias da última O.S (exceto Suporte Retenção, que não tem prazo). Depois disso, recomeça pelo problema atual.",
   "PROBLEMAS": [
     {
       "nome": "Quedas constantes",
@@ -368,8 +368,9 @@
     {
       "situacao": "Suporte Nível II realizado",
       "prazo": "Até 60 dias",
-      "proxima": "fiscal",
-      "mascara": "Fiscalização - SAC Suporte"
+      "proxima": "nivel2",
+      "mascara": "Conforme o problema",
+      "excecao": "Equipamento danificado (roteador, ONU, fonte, conector): abra a O.S do equipamento"
     },
     {
       "situacao": "Mudança de endereço realizada",
@@ -411,17 +412,18 @@
     },
     {
       "situacao": "Suporte Retenção realizado",
-      "prazo": "Até 60 dias",
+      "prazo": "Qualquer prazo",
       "proxima": "retencao",
       "mascara": "Conforme o problema",
-      "excecao": "Se a última O.S foi Ativação, abra Ativação Recente"
+      "excecao": "Equipamento danificado (roteador, ONU, fonte, conector): abra a O.S do equipamento",
+      "nota": "A próxima é sempre Retenção, mesmo após 60 dias"
     }
   ],
   "AJUDA_TIPOS": {
     "nivel1": "Primeiro atendimento da maioria dos problemas e das rechamadas.",
-    "nivel2": "Problemas de sinal: LOS, PON piscando ou sinal alto.",
+    "nivel2": "Problemas de sinal: LOS, PON piscando ou sinal alto. Nível II volta para Nível II.",
     "ativacao": "Problema até 2 dias após a ativação.",
-    "retencao": "Cliente que pediu cancelamento ou já está na retenção.",
+    "retencao": "Cliente que pediu cancelamento ou já está na retenção. Retenção volta sempre para Retenção, exceto equipamento danificado.",
     "recente": "Problema até 2 dias após um suporte.",
     "fibrabaixa": "Problema identificado: fibra baixa.",
     "preventiva": "Cliente inativo ou fora do endereço. LOS: alarme no OLTZ, vídeo ou relato. PON: vídeo ou relato. Sem vídeo e sem relato: Outros.",
@@ -457,7 +459,7 @@
     ],
     [
       "Prazo de 60 dias",
-      "Passou de 60 dias da última O.S, o fluxo recomeça."
+      "Passou de 60 dias da última O.S, o fluxo recomeça (exceto Retenção)."
     ],
     [
       "Cancelamento indireto",
@@ -712,6 +714,32 @@
       }
     },
     {
+      "id": "retencao-equipamento-danificado",
+      "se": {
+        "tipo": [
+          "retencao"
+        ],
+        "problemaGrupo": "equip"
+      },
+      "entao": {
+        "doProblema": true,
+        "motivo": "Última O.S foi Retenção, mas o equipamento está danificado ({problema})."
+      }
+    },
+    {
+      "id": "retencao",
+      "se": {
+        "tipo": [
+          "retencao"
+        ]
+      },
+      "entao": {
+        "tipo": "retencao",
+        "mascara": null,
+        "motivo": "Última O.S foi Retenção: a próxima é sempre Retenção."
+      }
+    },
+    {
       "id": "mais60-cancelamento-indireto",
       "se": {
         "diasMin": 61,
@@ -764,19 +792,6 @@
       }
     },
     {
-      "id": "retencao",
-      "se": {
-        "tipo": [
-          "retencao"
-        ]
-      },
-      "entao": {
-        "tipo": "retencao",
-        "mascara": null,
-        "motivo": "Última O.S foi Retenção."
-      }
-    },
-    {
       "id": "rede-mesh",
       "se": {
         "tipo": [
@@ -803,12 +818,37 @@
       }
     },
     {
-      "id": "mudanca-ou-nivel2",
+      "id": "nivel2-equipamento-danificado",
+      "se": {
+        "tipo": [
+          "nivel2"
+        ],
+        "problemaGrupo": "equip"
+      },
+      "entao": {
+        "doProblema": true,
+        "motivo": "Última O.S foi Nível II, mas o equipamento está danificado ({problema})."
+      }
+    },
+    {
+      "id": "nivel2",
+      "se": {
+        "tipo": [
+          "nivel2"
+        ]
+      },
+      "entao": {
+        "tipo": "nivel2",
+        "mascara": null,
+        "motivo": "Última O.S foi Nível II."
+      }
+    },
+    {
+      "id": "mudanca-endereco-ou-local",
       "se": {
         "tipo": [
           "mudancaendereco",
-          "mudancalocal",
-          "nivel2"
+          "mudancalocal"
         ]
       },
       "entao": {
