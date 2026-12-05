@@ -1,5 +1,5 @@
 {
-  "versao": "2026-11-14.1-legado",
+  "versao": "2026-12-05.4-legado",
   "TIPOS_OS": {
     "nivel1": {
       "nome": "O.S Nível I",
@@ -357,20 +357,22 @@
       "prazo": "Há até 2 dias",
       "proxima": "recente",
       "mascara": "Rechamada Externo - SAC Suporte",
-      "excecao": "Se a última O.S foi Fiscalização, abra Fiscalização"
+      "excecao": "Se a última O.S foi Fiscalização ou Suporte Recente, abra Fiscalização"
     },
     {
       "situacao": "O.S Suporte Recente realizada",
-      "prazo": "Até 60 dias",
+      "prazo": "Até 60 dias (inclusive até 2 dias)",
       "proxima": "fiscal",
-      "mascara": "Fiscalização - SAC Suporte"
+      "mascara": "Fiscalização - SAC Suporte",
+      "excecao": "Falou em cancelar (pediu ou deu a entender): Retenção · Equipamento danificado (roteador, ONU, fonte, conector): O.S do equipamento, mesmo se falou em cancelar"
     },
     {
       "situacao": "Suporte Nível II realizado",
       "prazo": "Até 60 dias",
-      "proxima": "nivel2",
-      "mascara": "Conforme o problema",
-      "excecao": "Equipamento danificado (roteador, ONU, fonte, conector): abra a O.S do equipamento"
+      "proxima": "fiscal",
+      "mascara": "Fiscalização - SAC Suporte",
+      "excecao": "Problema de Nível II (LOS, PON piscando, sinal alto): Nível II · Equipamento danificado: O.S do equipamento · Pediu cancelamento: Retenção",
+      "nota": "Problema atual de Nível I"
     },
     {
       "situacao": "Mudança de endereço realizada",
@@ -395,7 +397,8 @@
       "situacao": "Cliente cita cancelamento indiretamente / humor",
       "prazo": "",
       "proxima": "nivel1",
-      "mascara": "Propenso a Cancelamento"
+      "mascara": "Propenso a Cancelamento",
+      "excecao": "Equipamento danificado (roteador, ONU, fonte, conector): abra a O.S do equipamento"
     },
     {
       "situacao": "O.S Nível I – Propenso a Cancelamento realizada",
@@ -408,7 +411,8 @@
       "situacao": "Cliente cita cancelamento",
       "prazo": "",
       "proxima": "retencao",
-      "mascara": "Conforme o problema"
+      "mascara": "Conforme o problema",
+      "excecao": "Equipamento danificado (roteador, ONU, fonte, conector): abra a O.S do equipamento"
     },
     {
       "situacao": "Suporte Retenção realizado",
@@ -421,10 +425,10 @@
   ],
   "AJUDA_TIPOS": {
     "nivel1": "Primeiro atendimento da maioria dos problemas e das rechamadas.",
-    "nivel2": "Problemas de sinal: LOS, PON piscando ou sinal alto. Nível II volta para Nível II.",
+    "nivel2": "Problemas de sinal: LOS, PON piscando ou sinal alto. Depois de um Nível II: problema de Nível II volta para Nível II; problema de Nível I vai para Fiscalização.",
     "ativacao": "Problema até 2 dias após a ativação.",
     "retencao": "Cliente que pediu cancelamento ou já está na retenção. Retenção volta sempre para Retenção, exceto equipamento danificado.",
-    "recente": "Problema até 2 dias após um suporte.",
+    "recente": "Problema até 2 dias após um suporte. Depois de um Suporte Recente, a próxima é Fiscalização.",
     "fibrabaixa": "Problema identificado: fibra baixa.",
     "preventiva": "Cliente inativo ou fora do endereço. LOS: alarme no OLTZ, vídeo ou relato. PON: vídeo ou relato. Sem vídeo e sem relato: Outros.",
     "fibradanificada": "Fibra do cliente danificada.",
@@ -677,7 +681,7 @@
       "entao": {
         "tipo": "retencao",
         "mascara": null,
-        "motivo": "Cliente pediu cancelamento."
+        "motivo": "Cliente pediu cancelamento. Se o equipamento estiver danificado (roteador, ONU, fonte, conector), abra a O.S do equipamento, com a máscara Comodato Danificado."
       }
     },
     {
@@ -723,7 +727,7 @@
       "entao": {
         "tipo": "retencao",
         "mascara": null,
-        "motivo": "Última O.S foi Retenção: a próxima é sempre Retenção."
+        "motivo": "Última O.S foi Retenção: a próxima é sempre Retenção. Se o equipamento estiver danificado (roteador, ONU, fonte, conector), abra a O.S do equipamento, com a máscara Comodato Danificado."
       }
     },
     {
@@ -805,16 +809,16 @@
       }
     },
     {
-      "id": "nivel2",
+      "id": "nivel2-problema-nivel1",
       "se": {
         "tipo": [
           "nivel2"
         ]
       },
       "entao": {
-        "tipo": "nivel2",
-        "mascara": null,
-        "motivo": "Última O.S foi Nível II."
+        "tipo": "fiscal",
+        "mascara": "Fiscalização - SAC Suporte",
+        "motivo": "Última O.S foi Nível II. Se o problema atual for LOS, PON piscando ou sinal alto, abra Nível II. Se o equipamento estiver danificado (roteador, ONU, fonte, conector), abra a O.S do equipamento, com a máscara Comodato Danificado."
       }
     },
     {
@@ -829,6 +833,20 @@
         "tipo": "fiscal",
         "mascara": "Fiscalização - SAC Suporte",
         "motivo": "Última O.S foi {tipo}."
+      }
+    },
+    {
+      "id": "suporte-recente-cancelamento-indireto",
+      "se": {
+        "tipo": [
+          "recente"
+        ],
+        "cancelamento": "indireto"
+      },
+      "entao": {
+        "tipo": "retencao",
+        "mascara": null,
+        "motivo": "Última O.S foi Suporte Recente e o cliente deu a entender que quer cancelar. Se o equipamento estiver danificado (roteador, ONU, fonte, conector), abra a O.S do equipamento, com a máscara Comodato Danificado."
       }
     },
     {
@@ -899,6 +917,19 @@
       }
     },
     {
+      "id": "suporte-recente",
+      "se": {
+        "tipo": [
+          "recente"
+        ]
+      },
+      "entao": {
+        "tipo": "fiscal",
+        "mascara": "Fiscalização - SAC Suporte",
+        "motivo": "Última O.S foi Suporte Recente. Se o equipamento estiver danificado (roteador, ONU, fonte, conector), abra a O.S do equipamento, com a máscara Comodato Danificado."
+      }
+    },
+    {
       "id": "suporte-ate-2-dias",
       "se": {
         "diasMax": 2
@@ -946,19 +977,6 @@
         "tipo": "nivel1",
         "mascara": "Instalou Recente",
         "motivo": "Ativação entre 3 e 60 dias."
-      }
-    },
-    {
-      "id": "suporte-recente",
-      "se": {
-        "tipo": [
-          "recente"
-        ]
-      },
-      "entao": {
-        "tipo": "fiscal",
-        "mascara": "Fiscalização - SAC Suporte",
-        "motivo": "Última O.S foi Suporte Recente."
       }
     },
     {
