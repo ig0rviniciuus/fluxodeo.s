@@ -1,5 +1,5 @@
 {
-  "versao": "2026-12-15.1-legado",
+  "versao": "2026-12-15.2-legado",
   "TIPOS_OS": {
     "nivel1": {
       "nome": "O.S Nível I",
@@ -334,7 +334,8 @@
       "situacao": "O.S de Fiscalização realizada",
       "prazo": "Até 60 dias",
       "proxima": "fiscal",
-      "mascara": "Fiscalização - SAC Suporte"
+      "mascara": "Fiscalização - SAC Suporte",
+      "excecao": "Falou em cancelar (pediu ou deu a entender): Retenção"
     },
     {
       "situacao": "O.S de Ativação realizada",
@@ -388,20 +389,22 @@
       "prazo": "Até 60 dias",
       "proxima": "fiscal",
       "mascara": "Fiscalização - SAC Suporte",
-      "excecao": "Voltou com problema de Nível II (LOS, PON piscando, sinal alto): Nível II · Equipamento danificado: O.S do equipamento · Pediu cancelamento: Retenção",
+      "excecao": "Voltou com problema de Nível II (LOS, PON piscando, sinal alto): Nível II · Equipamento danificado: O.S do equipamento · Falou em cancelar (pediu ou deu a entender): Retenção",
       "nota": "Cliente voltou com problema de Nível I"
     },
     {
       "situacao": "Mudança de endereço realizada",
       "prazo": "Até 60 dias",
       "proxima": "fiscal",
-      "mascara": "Fiscalização - SAC Suporte"
+      "mascara": "Fiscalização - SAC Suporte",
+      "excecao": "Falou em cancelar (pediu ou deu a entender): Retenção"
     },
     {
       "situacao": "Mudança de local realizada",
       "prazo": "Até 60 dias",
       "proxima": "fiscal",
-      "mascara": "Fiscalização - SAC Suporte"
+      "mascara": "Fiscalização - SAC Suporte",
+      "excecao": "Falou em cancelar (pediu ou deu a entender): Retenção"
     },
     {
       "situacao": "Suporte Rede Mesh realizado",
@@ -812,6 +815,25 @@
         "tipo": "mesh",
         "mascara": "Suporte Rede Mesh - SAC Suporte",
         "motivo": "Última O.S foi Rede Mesh."
+      }
+    },
+    {
+      "id": "fiscal-nivel2-mudanca-cancelamento-indireto",
+      "se": {
+        "tipo": [
+          "fiscal",
+          "nivel2",
+          "mudancaendereco",
+          "mudancalocal",
+          "nivel2_volta_n2",
+          "nivel2_volta_n1"
+        ],
+        "cancelamento": "indireto"
+      },
+      "entao": {
+        "tipo": "retencao",
+        "mascara": null,
+        "motivo": "Última O.S foi {tipo} e o cliente deu a entender que quer cancelar. Se o equipamento estiver danificado (roteador, ONU, fonte, conector), abra a O.S do equipamento, com a máscara Comodato Danificado."
       }
     },
     {
