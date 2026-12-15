@@ -1,5 +1,5 @@
 {
-  "versao": "2026-12-05.4-legado",
+  "versao": "2026-12-15.1-legado",
   "TIPOS_OS": {
     "nivel1": {
       "nome": "O.S Nível I",
@@ -20,15 +20,15 @@
         "Outros - SAC Suporte"
       ]
     },
-    "nivel2": {
-      "nome": "O.S Nível II",
+    "nivel2_volta_n2": {
+      "nome": "O.S Nível II – voltou com problema de Nível II",
       "cor": "nivel2",
-      "mascaras": [
-        "LOS",
-        "PON Piscando",
-        "Sinal Alto",
-        "Outros - SAC Suporte"
-      ]
+      "mascaras": []
+    },
+    "nivel2_volta_n1": {
+      "nome": "O.S Nível II – voltou com problema de Nível I",
+      "cor": "nivel2",
+      "mascaras": []
     },
     "ativacao": {
       "nome": "Ativação Recente",
@@ -144,6 +144,16 @@
       "cor": "mesh",
       "mascaras": [
         "Suporte Rede Mesh - SAC Suporte"
+      ]
+    },
+    "nivel2": {
+      "nome": "O.S Nível II",
+      "cor": "nivel2",
+      "mascaras": [
+        "LOS",
+        "PON Piscando",
+        "Sinal Alto",
+        "Outros - SAC Suporte"
       ]
     }
   },
@@ -369,10 +379,17 @@
     {
       "situacao": "Suporte Nível II realizado",
       "prazo": "Até 60 dias",
+      "nota": "Cliente voltou com problema de Nível II (LOS, PON piscando, sinal alto)",
+      "proxima": "nivel2",
+      "mascara": "Conforme o problema"
+    },
+    {
+      "situacao": "Suporte Nível II realizado",
+      "prazo": "Até 60 dias",
       "proxima": "fiscal",
       "mascara": "Fiscalização - SAC Suporte",
-      "excecao": "Problema de Nível II (LOS, PON piscando, sinal alto): Nível II · Equipamento danificado: O.S do equipamento · Pediu cancelamento: Retenção",
-      "nota": "Problema atual de Nível I"
+      "excecao": "Voltou com problema de Nível II (LOS, PON piscando, sinal alto): Nível II · Equipamento danificado: O.S do equipamento · Pediu cancelamento: Retenção",
+      "nota": "Cliente voltou com problema de Nível I"
     },
     {
       "situacao": "Mudança de endereço realizada",
@@ -438,7 +455,9 @@
     "trocaonu": "Equipamento do cliente danificado. Máscara: Comodato Danificado.",
     "trocaequip": "Equipamento do cliente danificado. Máscara: Comodato Danificado.",
     "fiscal": "Verificação após visita recente da equipe de campo.",
-    "mesh": "Problemas na rede mesh. Rede mesh volta para rede mesh."
+    "mesh": "Problemas na rede mesh. Rede mesh volta para rede mesh.",
+    "nivel2_volta_n2": "Use na pergunta “Qual foi a última O.S”: última O.S Nível II e o cliente voltou com LOS, PON piscando ou sinal alto.",
+    "nivel2_volta_n1": "Use na pergunta “Qual foi a última O.S”: última O.S Nível II e o cliente voltou com problema de Nível I (lentidão, quedas, sem conexão etc.)."
   },
   "GLOSSARIO": [
     [
@@ -809,6 +828,32 @@
       }
     },
     {
+      "id": "nivel2-volta-nivel2",
+      "se": {
+        "tipo": [
+          "nivel2_volta_n2"
+        ]
+      },
+      "entao": {
+        "tipo": "nivel2",
+        "mascara": null,
+        "motivo": "Última O.S foi Nível II e o cliente voltou com problema de Nível II. Se o equipamento estiver danificado (roteador, ONU, fonte, conector), abra a O.S do equipamento, com a máscara Comodato Danificado."
+      }
+    },
+    {
+      "id": "nivel2-volta-nivel1",
+      "se": {
+        "tipo": [
+          "nivel2_volta_n1"
+        ]
+      },
+      "entao": {
+        "tipo": "fiscal",
+        "mascara": "Fiscalização - SAC Suporte",
+        "motivo": "Última O.S foi Nível II e o cliente voltou com problema de Nível I. Se o equipamento estiver danificado (roteador, ONU, fonte, conector), abra a O.S do equipamento, com a máscara Comodato Danificado."
+      }
+    },
+    {
       "id": "nivel2-problema-nivel1",
       "se": {
         "tipo": [
@@ -818,7 +863,7 @@
       "entao": {
         "tipo": "fiscal",
         "mascara": "Fiscalização - SAC Suporte",
-        "motivo": "Última O.S foi Nível II. Se o problema atual for LOS, PON piscando ou sinal alto, abra Nível II. Se o equipamento estiver danificado (roteador, ONU, fonte, conector), abra a O.S do equipamento, com a máscara Comodato Danificado."
+        "motivo": "Última O.S foi Nível II. Se o cliente voltou com LOS, PON piscando ou sinal alto, escolha “O.S Nível II – voltou com problema de Nível II” na lista. Se o equipamento estiver danificado (roteador, ONU, fonte, conector), abra a O.S do equipamento, com a máscara Comodato Danificado."
       }
     },
     {
